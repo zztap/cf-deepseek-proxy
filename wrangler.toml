@@ -1,0 +1,41 @@
+name = "deepseek-proxy"
+main = "src/worker.js"
+compatibility_date = "2025-04-01"
+
+# ============================================================
+# Environment Variables (set these in CF Dashboard too!)
+# ============================================================
+
+# [REQUIRED] Your DeepSeek API key
+# Get from: https://platform.deepseek.com/api_keys
+# vars.DEEPSEEK_API_KEY = "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# [REQUIRED] Auth token that MClaw will use when calling this proxy
+# This is YOUR chosen password/token – it's NOT the DeepSeek key
+# vars.AUTH_TOKEN = "mclaw-proxy-key-123"
+
+# [OPTIONAL] Custom upstream URL (default: https://api.deepseek.com/v1)
+# Use if you want to go through another relay
+# vars.UPSTREAM_URL = "https://api.deepseek.com/v1"
+
+# [OPTIONAL] Custom model mapping overrides (JSON)
+# Format: {"source_model": "target_model"}
+# vars.MODEL_MAP = '{"custom-model": "deepseek-v4-flash"}'
+
+# ============================================================
+# Routes
+# ============================================================
+# Uncomment to use a custom domain:
+# route = "api.your-domain.com/*"
+# zones = ["your-domain.com"]
+
+# ============================================================
+# Usage limits (free tier: 100k requests/day)
+# ============================================================
+# [limits]
+# cpu_ms = 50000
+
+# ============================================================
+# Logging
+# ============================================================
+# tail_consumers = [{ service = "my-logger" }]
